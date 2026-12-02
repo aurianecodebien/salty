@@ -18,4 +18,15 @@
     <string name="catalogue_error">Couldn\'t load movies. Check your connection.</string>
     <string name="catalogue_empty">No movies to show yet.</string>
     <string name="catalogue_retry">Retry</string>
+
+    <string name="search_hint">Search a movie</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_no_results">No movies match your search.</string>
+    <string name="search_error">Search needs a connection. Check your network and try again.</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_year">Year</string>
+    <string name="filter_any_year">Any year</string>
+    <string name="filter_rating">Rating</string>
+    <string name="filter_any_rating">Any rating</string>
+    <string name="filter_min_rating">★ %1$d+</string>
 </resources>

@@ -4,6 +4,7 @@ import com.axelfrache.salty.core.database.SaltyDatabase
 import com.axelfrache.salty.feature.catalogue.data.local.CatalogueDao
 import com.axelfrache.salty.feature.catalogue.data.remote.CatalogueApi
 import com.axelfrache.salty.feature.catalogue.domain.MovieRepository
+import com.axelfrache.salty.feature.catalogue.domain.MovieSearchRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -18,6 +19,9 @@ abstract class CatalogueModule {
 
     @Binds
     abstract fun movieRepository(impl: DefaultMovieRepository): MovieRepository
+
+    @Binds
+    abstract fun movieSearchRepository(impl: DefaultMovieSearchRepository): MovieSearchRepository
 
     companion object {
         @Provides

@@ -42,14 +42,37 @@ import com.axelfrache.salty.R
 import com.axelfrache.salty.core.model.Movie
 
 @Composable
-fun CatalogueScreen(viewModel: CatalogueViewModel = hiltViewModel()) {
+fun CatalogueScreen(
+    viewModel: CatalogueViewModel = hiltViewModel(),
+    searchViewModel: MovieSearchViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val search by searchViewModel.uiState.collectAsStateWithLifecycle()
     val language = apiLanguage(LocalConfiguration.current.locales[0].language)
 
     // Runs on first display and again when the user switches the app language.
-    LaunchedEffect(language) { viewModel.refresh(language) }
+    LaunchedEffect(language) {
+        viewModel.refresh(language)
+        searchViewModel.setLanguage(language)
+    }
 
-    CatalogueContent(state = state, onRefresh = { viewModel.refresh(language) })
+    Column(Modifier.fillMaxSize()) {
+        SearchHeader(
+            state = search,
+            onQueryChange = searchViewModel::onQueryChange,
+            onGenreSelected = searchViewModel::onGenreSelected,
+            onYearSelected = searchViewModel::onYearSelected,
+            onMinRatingSelected = searchViewModel::onMinRatingSelected,
+            onClear = searchViewModel::clear,
+        )
+        Box(Modifier.weight(1f)) {
+            if (search.isActive) {
+                SearchResults(state = search, onLoadMore = searchViewModel::loadMore, onRetry = searchViewModel::retry)
+            } else {
+                CatalogueContent(state = state, onRefresh = { viewModel.refresh(language) })
+            }
+        }
+    }
 }
 
 /** Maps the app language to the API language tag; the API defaults to French. */
@@ -103,14 +126,14 @@ private fun MovieRow(@StringRes titleRes: Int, movies: List<Movie>) {
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(movies, key = { it.id }) { movie -> MovieCard(movie) }
+            items(movies, key = { it.id }) { movie -> MovieCard(movie, Modifier.width(120.dp)) }
         }
     }
 }
 
 @Composable
-private fun MovieCard(movie: Movie) {
-    Column(Modifier.width(120.dp)) {
+internal fun MovieCard(movie: Movie, modifier: Modifier = Modifier) {
+    Column(modifier) {
         AsyncImage(
             model = movie.posterUrl,
             contentDescription = movie.title,
@@ -154,7 +177,7 @@ private fun OfflineBanner() {
 }
 
 @Composable
-private fun Message(@StringRes textRes: Int, onRetry: () -> Unit) {
+internal fun Message(@StringRes textRes: Int, onRetry: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.Center,
