@@ -32,8 +32,26 @@ feature/
 
 - `core/database/SaltyDatabase` is the single Room database; get it from `SaltyApp.database`.
 - A feature adds its `XxxEntity` to `@Database(entities = ...)`, its `XxxDao` as an abstract function, and reads from the DAO (as a `Flow`) in its repository.
-- Every write goes to Room first and enqueues a `PendingOperationEntity` in the same transaction; the sync layer replays the queue against the API.
+- Every write goes to Room first and enqueues a `PendingOperationEntity` in the same transaction; the sync layer replays the queue against the API (see below).
 - Any schema change bumps `version`, adds a migration, and commits the schema JSON generated in `app/schemas/` by the build.
+
+## Offline sync (`core/sync`)
+
+1. A repository writes through `SaltyApp.offlineWriter`:
+   ```kotlin
+   offlineWriter.write("journal_entry", entry.id, OperationType.CREATE, json) {
+       journalDao.upsert(entry)
+   }
+   ```
+   The local write and the queued operation share one transaction, then a sync is requested.
+2. `SyncWorker` (WorkManager) runs once the device has network, and survives app restarts and reboots.
+3. `SyncEngine` replays the queue oldest first through the feature's `SyncHandler`:
+   - `Success` removes the operation;
+   - `Retry` (or an exception) keeps it, stops the run so order is preserved, and WorkManager retries with exponential backoff;
+   - `Rejected` (the API refused it for good) drops it.
+4. A feature that enqueues a new `entityType` must add its `SyncHandler` to `syncHandlers` in `SaltyApp`; an operation without a handler fails the run.
+
+Use client-generated ids (UUID) for records so they exist before the API has seen them.
 
 ## Ownership
 
