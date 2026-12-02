@@ -10,4 +10,12 @@
     <string name="nav_profile">Profile</string>
 
     <string name="change_language">Change language</string>
+
+    <string name="catalogue_trending">Trending this week</string>
+    <string name="catalogue_popular">Popular</string>
+    <string name="catalogue_rating">★ %1$.1f</string>
+    <string name="catalogue_offline">You\'re offline. Showing the movies saved on your device.</string>
+    <string name="catalogue_error">Couldn\'t load movies. Check your connection.</string>
+    <string name="catalogue_empty">No movies to show yet.</string>
+    <string name="catalogue_retry">Retry</string>
 </resources>

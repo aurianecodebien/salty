@@ -7,4 +7,12 @@
     <string name="nav_profile">Profil</string>
 
     <string name="change_language">Changer de langue</string>
+
+    <string name="catalogue_trending">Tendances de la semaine</string>
+    <string name="catalogue_popular">Populaires</string>
+    <string name="catalogue_rating">★ %1$.1f</string>
+    <string name="catalogue_offline">Vous êtes hors ligne. Affichage des films enregistrés sur l\'appareil.</string>
+    <string name="catalogue_error">Impossible de charger les films. Vérifiez votre connexion.</string>
+    <string name="catalogue_empty">Aucun film à afficher pour le moment.</string>
+    <string name="catalogue_retry">Réessayer</string>
 </resources>
