@@ -28,6 +28,13 @@ feature/
 - The local database is the source of truth for the UI. Writes go to local storage first, then are synced.
 - Changes in `core` go through a pull request reviewed by another member.
 
+## Local database (Room)
+
+- `core/database/SaltyDatabase` is the single Room database; get it from `SaltyApp.database`.
+- A feature adds its `XxxEntity` to `@Database(entities = ...)`, its `XxxDao` as an abstract function, and reads from the DAO (as a `Flow`) in its repository.
+- Every write goes to Room first and enqueues a `PendingOperationEntity` in the same transaction; the sync layer replays the queue against the API.
+- Any schema change bumps `version`, adds a migration, and commits the schema JSON generated in `app/schemas/` by the build.
+
 ## Ownership
 
 - `feature/catalogue`: Auriane
