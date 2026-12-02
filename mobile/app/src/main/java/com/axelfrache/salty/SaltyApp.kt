@@ -1,21 +1,24 @@
 package com.axelfrache.salty
 
 import android.app.Application
-import com.axelfrache.salty.core.di.appModules
+import androidx.hilt.work.HiltWorkerFactory
+import androidx.work.Configuration
 import com.axelfrache.salty.core.sync.SyncRequester
-import org.koin.android.ext.koin.androidContext
-import org.koin.android.ext.android.get
-import org.koin.core.context.startKoin
+import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
-class SaltyApp : Application() {
+@HiltAndroidApp
+class SaltyApp : Application(), Configuration.Provider {
+
+    @Inject lateinit var workerFactory: HiltWorkerFactory
+    @Inject lateinit var syncRequester: SyncRequester
+
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 
     override fun onCreate() {
         super.onCreate()
-        startKoin {
-            androidContext(this@SaltyApp)
-            modules(appModules)
-        }
         // Flush operations left over from a previous session.
-        get<SyncRequester>().requestSync()
+        syncRequester.requestSync()
     }
 }

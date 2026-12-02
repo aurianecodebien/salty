@@ -7,7 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
 import com.axelfrache.salty.core.designsystem.theme.SaltyTheme
 import com.axelfrache.salty.core.navigation.SaltyApp
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(

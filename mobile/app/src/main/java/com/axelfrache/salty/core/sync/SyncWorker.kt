@@ -9,16 +9,19 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import javax.inject.Inject
+import androidx.hilt.work.HiltWorker
 
-class SyncWorker(
-    context: Context,
-    params: WorkerParameters,
-) : CoroutineWorker(context, params), KoinComponent {
-
-    private val engine: SyncEngine by inject()
+@HiltWorker
+class SyncWorker @AssistedInject constructor(
+    @Assisted context: Context,
+    @Assisted params: WorkerParameters,
+    private val engine: SyncEngine,
+) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         return when (engine.syncPending()) {
@@ -33,7 +36,9 @@ fun interface SyncRequester {
     fun requestSync()
 }
 
-class WorkManagerSyncRequester(private val context: Context) : SyncRequester {
+class WorkManagerSyncRequester @Inject constructor(
+    @ApplicationContext private val context: Context,
+) : SyncRequester {
 
     override fun requestSync() {
         val request = OneTimeWorkRequestBuilder<SyncWorker>()

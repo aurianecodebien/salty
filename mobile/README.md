@@ -61,20 +61,29 @@ Use client-generated ids (UUID) for records so they exist before the API has see
 
 ## Network and dependency injection
 
-Koin wires the app (`core/di/AppModules.kt`). Retrofit, OkHttp and kotlinx.serialization are shared through `core/network`.
+Hilt wires the app (`core/di`). Retrofit, OkHttp and kotlinx.serialization are shared through `core/network`.
 
-A feature adds its own Koin module to `appModules`:
+A feature adds its own Hilt module (`@InstallIn(SingletonComponent::class)`):
 
 ```kotlin
-val catalogueModule = module {
-    single { get<Retrofit>().create(CatalogueApi::class.java) }   // its API
-    singleOf(::CatalogueSyncHandler) bind SyncHandler::class       // if it syncs writes
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class JournalModule {
+    @Binds @IntoSet
+    abstract fun syncHandler(impl: JournalSyncHandler): SyncHandler   // if it syncs writes
+
+    companion object {
+        @Provides @Singleton
+        fun journalApi(retrofit: Retrofit): JournalApi = retrofit.create(JournalApi::class.java)
+    }
 }
 ```
 
+ViewModels use `@HiltViewModel` and `hiltViewModel()` in Compose.
+
 The API base URL defaults to `http://10.0.2.2:8080/` (local API seen from the emulator). Override it with `./gradlew assembleDebug -Psalty.apiBaseUrl=https://...`. Plain http is only allowed in debug builds.
 
-To test a feature against a fake API, use `MockWebServer` and `networkModule(server.url("/").toString(), debug = false)` (see `NetworkModuleTest`).
+To test a feature against a fake API, write a `@HiltAndroidTest` that uninstalls `ApiBaseUrlModule` and binds `@ApiBaseUrl` to a `MockWebServer` URL (see `NetworkModuleTest`).
 
 ## Build
 
