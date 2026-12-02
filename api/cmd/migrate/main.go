@@ -2,13 +2,13 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
 
 	"salty/api/internal/adapter/outbound/postgres"
-	"salty/api/internal/platform/config"
 )
 
 func main() {
@@ -19,13 +19,13 @@ func main() {
 }
 
 func run() error {
-	cfg, err := config.Load(os.Getenv)
-	if err != nil {
-		return err
+	databaseURL := os.Getenv("DATABASE_URL")
+	if databaseURL == "" {
+		return errors.New("DATABASE_URL is required")
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	return postgres.Migrate(ctx, cfg.DatabaseURL)
+	return postgres.Migrate(ctx, databaseURL)
 }

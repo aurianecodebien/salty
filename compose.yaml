@@ -52,10 +52,20 @@ services:
       mc mb --ignore-existing local/$${S3_BUCKET}
       "
 
+  migrate:
+    build: ./api
+    entrypoint: ["/app/salty-migrate"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-salty}:${POSTGRES_PASSWORD:-salty}@postgres:5432/${POSTGRES_DB:-salty}?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   api:
     build: ./api
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-salty}:${POSTGRES_PASSWORD:-salty}@postgres:5432/${POSTGRES_DB:-salty}?sslmode=disable
+      TMDB_API_TOKEN: ${TMDB_API_TOKEN:-}
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-salty}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-saltysalty}
@@ -65,6 +75,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
     healthcheck:

@@ -7,10 +7,17 @@ import (
 	"salty/api/internal/app/port"
 )
 
-func NewRouter(logger *slog.Logger, checker port.HealthChecker) http.Handler {
+type Registrar interface {
+	Register(mux *http.ServeMux)
+}
+
+func NewRouter(logger *slog.Logger, checker port.HealthChecker, registrars ...Registrar) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", health)
 	mux.HandleFunc("GET /ready", ready(checker))
+	for _, registrar := range registrars {
+		registrar.Register(mux)
+	}
 
 	var handler http.Handler = mux
 	handler = recoverPanics(logger)(handler)

@@ -13,6 +13,8 @@ import (
 
 	httpapi "salty/api/internal/adapter/inbound/http"
 	"salty/api/internal/adapter/outbound/postgres"
+	"salty/api/internal/adapter/outbound/tmdb"
+	"salty/api/internal/app/catalogue"
 	"salty/api/internal/platform/config"
 	"salty/api/internal/platform/logger"
 )
@@ -41,9 +43,13 @@ func run() error {
 	}
 	defer pool.Close()
 
+	provider := tmdb.NewClient(cfg.TMDBBaseURL, cfg.TMDBToken, &http.Client{Timeout: 5 * time.Second})
+	catalogueService := catalogue.NewService(provider, postgres.NewCacheStore(pool), catalogue.DefaultTTLs(), log)
+	catalogueHandler := httpapi.NewCatalogueHandler(log, catalogueService, cfg.TMDBImageBaseURL)
+
 	server := &http.Server{
 		Addr:              net.JoinHostPort("", cfg.Port),
-		Handler:           httpapi.NewRouter(log, pool),
+		Handler:           httpapi.NewRouter(log, pool, catalogueHandler),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,
