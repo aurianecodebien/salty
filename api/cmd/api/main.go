@@ -12,9 +12,12 @@ import (
 	"time"
 
 	httpapi "salty/api/internal/adapter/inbound/http"
+	"salty/api/internal/adapter/outbound/auth"
 	"salty/api/internal/adapter/outbound/postgres"
 	"salty/api/internal/adapter/outbound/tmdb"
+	"salty/api/internal/app/account"
 	"salty/api/internal/app/catalogue"
+	"salty/api/internal/app/port"
 	"salty/api/internal/platform/config"
 	"salty/api/internal/platform/logger"
 )
@@ -47,9 +50,29 @@ func run() error {
 	catalogueService := catalogue.NewService(provider, postgres.NewCacheStore(pool), catalogue.DefaultTTLs(), log)
 	catalogueHandler := httpapi.NewCatalogueHandler(log, catalogueService, cfg.TMDBImageBaseURL)
 
+	var (
+		issuer   port.TokenIssuer
+		verifier port.TokenVerifier
+	)
+	if cfg.OIDCIssuerURL != "" {
+		verifier = auth.NewOIDCVerifier(cfg.OIDCIssuerURL, cfg.OIDCAudience)
+	} else {
+		local := auth.NewLocalTokens(cfg.AuthJWTSecret, cfg.AuthTokenTTL)
+		issuer, verifier = local, local
+	}
+
+	accountService, err := account.NewService(postgres.NewUserStore(pool), auth.NewBcryptHasher(0), issuer)
+	if err != nil {
+		return err
+	}
+	authHandler := httpapi.NewAuthHandler(log, accountService, verifier, httpapi.AuthSettings{
+		OIDCIssuer:   cfg.OIDCIssuerURL,
+		OIDCClientID: cfg.OIDCClientID,
+	})
+
 	server := &http.Server{
 		Addr:              net.JoinHostPort("", cfg.Port),
-		Handler:           httpapi.NewRouter(log, pool, catalogueHandler),
+		Handler:           httpapi.NewRouter(log, pool, catalogueHandler, authHandler),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,
