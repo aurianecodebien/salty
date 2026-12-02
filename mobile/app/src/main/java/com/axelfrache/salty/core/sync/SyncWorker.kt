@@ -9,16 +9,18 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.axelfrache.salty.SaltyApp
 import java.util.concurrent.TimeUnit
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 class SyncWorker(
     context: Context,
     params: WorkerParameters,
-) : CoroutineWorker(context, params) {
+) : CoroutineWorker(context, params), KoinComponent {
+
+    private val engine: SyncEngine by inject()
 
     override suspend fun doWork(): Result {
-        val engine = (applicationContext as SaltyApp).syncEngine
         return when (engine.syncPending()) {
             SyncOutcome.Done -> Result.success()
             SyncOutcome.Retry -> Result.retry()

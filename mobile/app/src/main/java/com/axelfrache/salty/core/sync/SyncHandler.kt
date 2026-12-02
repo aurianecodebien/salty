@@ -4,7 +4,7 @@ import com.axelfrache.salty.core.database.entity.PendingOperationEntity
 
 /**
  * Pushes one kind of record to the API. Each feature provides one handler per
- * [entityType] it enqueues, and registers it in [com.axelfrache.salty.SaltyApp].
+ * [entityType] it enqueues, and binds it to [SyncHandler] in its Koin module.
  */
 interface SyncHandler {
 
