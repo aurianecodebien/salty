@@ -1,0 +1,25 @@
+.logo {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.logo-md {
+  font-size: 30px;
+}
+
+.logo-sm {
+  font-size: 24px;
+}
+
+.logo-grains {
+  position: absolute;
+  top: -0.32em;
+  right: -0.62em;
+  width: 0.58em;
+  height: auto;
+  fill: var(--mint);
+}
