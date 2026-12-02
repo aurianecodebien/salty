@@ -1,17 +1,13 @@
-# Node
 node_modules/
 dist/
 
-# Go
 /api/api
 
-# Android / Gradle
 .gradle/
 build/
 local.properties
 *.iml
 .idea/
 
-# OS / env
 .DS_Store
 .env

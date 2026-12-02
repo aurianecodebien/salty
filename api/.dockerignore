@@ -1,3 +1,4 @@
-api
+.git
+.env
+*.md
 Dockerfile
-.dockerignore
