@@ -31,7 +31,7 @@ feature/
 ## Local database (Room)
 
 - `core/database/SaltyDatabase` is the single Room database; get it from `SaltyApp.database`.
-- A feature adds its `XxxEntity` to `@Database(entities = ...)`, its `XxxDao` as an abstract function, and reads from the DAO (as a `Flow`) in its repository.
+- A feature keeps its `XxxEntity` and `XxxDao` in its `data/local` package (see `feature/catalogue`), adds the entity to `@Database(entities = ...)`, its `XxxDao` as an abstract function, and reads from the DAO (as a `Flow`) in its repository.
 - Every write goes to Room first and enqueues a `PendingOperationEntity` in the same transaction; the sync layer replays the queue against the API (see below).
 - Any schema change bumps `version`, adds a migration, and commits the schema JSON generated in `app/schemas/` by the build.
 

@@ -37,6 +37,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.axelfrache.salty.R
+import com.axelfrache.salty.feature.catalogue.ui.CatalogueScreen
 
 @Composable
 fun SaltyApp() {
@@ -70,7 +71,12 @@ fun SaltyApp() {
             modifier = Modifier.padding(padding),
         ) {
             TopLevelDestination.entries.forEach { destination ->
-                composable(destination.route) { EmptyScreen() }
+                composable(destination.route) {
+                    when (destination) {
+                        TopLevelDestination.Discover -> CatalogueScreen()
+                        else -> EmptyScreen()
+                    }
+                }
             }
         }
     }
