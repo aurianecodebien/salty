@@ -59,6 +59,32 @@ Use client-generated ids (UUID) for records so they exist before the API has see
 - `feature/journal`: Nathan
 - `feature/cinematch`: Axel
 
+## Network and dependency injection
+
+Hilt wires the app (`core/di`). Retrofit, OkHttp and kotlinx.serialization are shared through `core/network`.
+
+A feature adds its own Hilt module (`@InstallIn(SingletonComponent::class)`):
+
+```kotlin
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class JournalModule {
+    @Binds @IntoSet
+    abstract fun syncHandler(impl: JournalSyncHandler): SyncHandler   // if it syncs writes
+
+    companion object {
+        @Provides @Singleton
+        fun journalApi(retrofit: Retrofit): JournalApi = retrofit.create(JournalApi::class.java)
+    }
+}
+```
+
+ViewModels use `@HiltViewModel` and `hiltViewModel()` in Compose.
+
+The API base URL defaults to `http://10.0.2.2:8080/` (local API seen from the emulator). Override it with `./gradlew assembleDebug -Psalty.apiBaseUrl=https://...`. Plain http is only allowed in debug builds.
+
+To test a feature against a fake API, write a `@HiltAndroidTest` that uninstalls `ApiBaseUrlModule` and binds `@ApiBaseUrl` to a `MockWebServer` URL (see `NetworkModuleTest`).
+
 ## Build
 
 ```bash
