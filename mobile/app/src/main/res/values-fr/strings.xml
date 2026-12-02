@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_discover">Découvrir</string>
+    <string name="nav_review">Avis</string>
+    <string name="nav_match">Match</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="change_language">Changer de langue</string>
+</resources>

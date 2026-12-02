@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Salty</string>
+    <string name="brand_name" translatable="false">salty</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_review">Review</string>
+    <string name="nav_match">Match</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="change_language">Change language</string>
+</resources>
