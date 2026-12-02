@@ -19,7 +19,27 @@ interface CatalogueApi {
         @Query("language") language: String,
         @Query("page") page: Int = 1,
     ): MoviePageDto
+
+    /** Text search when [query] is set, otherwise discovery by filters only. Null params are omitted. */
+    @GET("v1/movies")
+    suspend fun search(
+        @Query("language") language: String,
+        @Query("query") query: String?,
+        @Query("genre") genreId: Int?,
+        @Query("year") year: Int?,
+        @Query("min_rating") minRating: Double?,
+        @Query("page") page: Int,
+    ): MoviePageDto
+
+    @GET("v1/genres")
+    suspend fun genres(@Query("language") language: String): GenresDto
 }
+
+@Serializable
+data class GenresDto(val genres: List<GenreDto>)
+
+@Serializable
+data class GenreDto(val id: Int, val name: String)
 
 @Serializable
 data class MoviePageDto(

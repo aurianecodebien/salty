@@ -15,4 +15,15 @@
     <string name="catalogue_error">Impossible de charger les films. Vérifiez votre connexion.</string>
     <string name="catalogue_empty">Aucun film à afficher pour le moment.</string>
     <string name="catalogue_retry">Réessayer</string>
+
+    <string name="search_hint">Rechercher un film</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="search_no_results">Aucun film ne correspond à votre recherche.</string>
+    <string name="search_error">La recherche nécessite une connexion. Vérifiez votre réseau et réessayez.</string>
+    <string name="filter_clear">Effacer</string>
+    <string name="filter_year">Année</string>
+    <string name="filter_any_year">Toutes les années</string>
+    <string name="filter_rating">Note</string>
+    <string name="filter_any_rating">Toutes les notes</string>
+    <string name="filter_min_rating">★ %1$d+</string>
 </resources>

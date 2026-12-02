@@ -20,6 +20,9 @@ object SaltyIcons {
         )
     }
     val Profile by lazy { icon("Profile", circle(12f, 8f, 4f), "M4 21a8 8 0 0 1 16 0") }
+    val Search by lazy { icon("Search", circle(11f, 11f, 7f), "M20 20l-4-4") }
+    val Close by lazy { icon("Close", "M6 6l12 12M18 6 6 18") }
+    val ChevronDown by lazy { icon("ChevronDown", "M6 9l6 6 6-6") }
 }
 
 private fun circle(cx: Float, cy: Float, r: Float) =
