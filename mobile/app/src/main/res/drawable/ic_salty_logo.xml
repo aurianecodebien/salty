@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Salty logo: bottle-green tile, mint clap. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path android:fillColor="#0F2A1E" android:pathData="M46,0h108a46,46 0,0 1,46 46v108a46,46 0,0 1,-46 46h-108a46,46 0,0 1,-46 -46v-108a46,46 0,0 1,46 -46Z" />
+    <group android:rotation="-16" android:pivotX="44" android:pivotY="78">
+        <path android:fillColor="#8ED8B2" android:pathData="M50,60h100a6,6 0,0 1,6 6v10a6,6 0,0 1,-6 6h-100a6,6 0,0 1,-6 -6v-10a6,6 0,0 1,6 -6Z" />
+        <path android:fillColor="#0F2A1E" android:pathData="M60,62l12,0l-10,18l-12,0Z M86,62l12,0l-10,18l-12,0Z M112,62l12,0l-10,18l-12,0Z M138,62l12,0l-10,18l-12,0Z" />
+    </group>
+    <path android:fillColor="#8ED8B2" android:pathData="M56,86h88a12,12 0,0 1,12 12v56a12,12 0,0 1,-12 12h-88a12,12 0,0 1,-12 -12v-56a12,12 0,0 1,12 -12Z" />
+    <path android:fillColor="#0F2A1E" android:pathData="M79,118a7,7 0,1 0,14 0a7,7 0,1 0,-14 0Z M107,118a7,7 0,1 0,14 0a7,7 0,1 0,-14 0Z" />
+    <path android:strokeColor="#0F2A1E" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M89,134Q100,145 111,134" />
+</vector>
