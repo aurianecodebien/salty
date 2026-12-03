@@ -36,6 +36,8 @@ See `.env.example`:
 - `API_PORT`, `DATABASE_URL`, `LOG_LEVEL`
 - `TMDB_API_TOKEN` (required): TMDB API Read Access Token, used as a Bearer token and never exposed to clients
 - `TMDB_BASE_URL`, `TMDB_IMAGE_BASE_URL`: optional, default to the public TMDB endpoints
+- `OIDC_ISSUER_URL`: when set, tokens are issued by Keycloak (realm URL) and validated through its JWKS; `OIDC_AUDIENCE` (default `salty-api`) and `OIDC_CLIENT_ID` (default `salty-web`, handed to the web app)
+- `AUTH_JWT_SECRET` (required, 32 characters minimum, when `OIDC_ISSUER_URL` is not set): signs the local HS256 tokens; `AUTH_TOKEN_TTL` defaults to `24h`
 
 ## Run
 
@@ -94,6 +96,19 @@ Errors are `{"error": "..."}` with `400` (invalid parameter), `404` (unknown mov
 ### Cache
 
 Responses are stored in the `tmdb_cache` table. TTLs: trending and popular 1 hour, search 15 minutes, details 24 hours, genres 7 days. When TMDB fails, an expired entry is served instead of an error, except for unknown movies. A cache failure never fails a request. Responses carry a `Cache-Control` header.
+
+## Authentication
+
+Two modes, selected by `OIDC_ISSUER_URL`:
+
+- **Local** (default, used by `docker compose`): the API registers users (bcrypt) and issues its own HS256 JWTs.
+- **OIDC** (production): Keycloak realm `salty` authenticates users, the API only validates RS256 access tokens (issuer, audience `salty-api`, expiry).
+
+Routes:
+
+- `GET /v1/auth/config`: `{"mode":"local"}` or `{"mode":"oidc","issuer":"...","client_id":"..."}`, read by the web app at startup
+- `POST /v1/auth/register` and `POST /v1/auth/login` (local mode only): `{"email","password"}` returns `{"token","expires_at","user"}`; `400` invalid input, `401` bad credentials, `409` email taken
+- `GET /v1/me`: current user, requires `Authorization: Bearer <token>`; users authenticated through Keycloak are created on first call
 
 ## Migrations
 

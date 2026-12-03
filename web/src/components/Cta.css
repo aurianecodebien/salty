@@ -14,3 +14,10 @@
 .cta-inner .section-lead {
   margin-bottom: 28px;
 }
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

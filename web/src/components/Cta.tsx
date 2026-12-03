@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Logo } from './Logo.tsx'
 import './Cta.css'
 
@@ -12,9 +13,14 @@ export function Cta() {
         <p className="section-lead">
           Salty arrive sur Android. En attendant, garde un œil sur cette page.
         </p>
-        <span className="button button-primary" role="button" aria-disabled="true">
-          Bientôt sur Android
-        </span>
+        <div className="cta-actions">
+          <span className="button button-primary" role="button" aria-disabled="true">
+            Bientôt sur Android
+          </span>
+          <Link className="button button-ghost" to="/register">
+            Créer un compte
+          </Link>
+        </div>
       </div>
     </section>
   )
