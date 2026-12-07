@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate, Outlet } from 'react-router'
 import { useAuth } from './useAuth.ts'
 
-export function RequireAuth({ children }: { children: ReactNode }) {
+// Wrap a page, or use as a layout route to protect every nested route.
+export function RequireAuth({ children }: { children?: ReactNode }) {
   const { status, user } = useAuth()
 
   if (status === 'loading') {
@@ -15,5 +16,5 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (!user) {
     return <Navigate to="/login" replace />
   }
-  return <>{children}</>
+  return children ?? <Outlet />
 }
