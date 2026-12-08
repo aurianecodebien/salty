@@ -51,3 +51,14 @@
   flex: 1;
   min-width: 160px;
 }
+
+.account-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: calc(640px + 2 * var(--gutter));
+}
+
+.account-page .page-header {
+  margin-bottom: 4px;
+}
