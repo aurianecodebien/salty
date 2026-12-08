@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { fetchProfile } from '../auth/api.ts'
 import { useAuth } from '../auth/useAuth.ts'
-import { AuthLayout } from '../components/AuthLayout.tsx'
+import { usePageTitle } from '../hooks/usePageTitle.ts'
 import './AccountPage.css'
 
 type Check = 'pending' | 'ok' | 'failed'
@@ -10,6 +9,7 @@ type Check = 'pending' | 'ok' | 'failed'
 export function AccountPage() {
   const { user, getToken, logout } = useAuth()
   const [check, setCheck] = useState<Check>('pending')
+  usePageTitle('Mon espace')
 
   useEffect(() => {
     let cancelled = false
@@ -41,7 +41,11 @@ export function AccountPage() {
   }, [getToken, logout])
 
   return (
-    <AuthLayout title="Mon espace" subtitle="Te voilà connecté à Salty.">
+    <div className="container account-page">
+      <header className="page-header">
+        <h1 className="page-title">Mon espace</h1>
+        <p className="page-subtitle">Te voilà connecté à Salty.</p>
+      </header>
       <dl className="account-details">
         <div>
           <dt>Email</dt>
@@ -64,10 +68,7 @@ export function AccountPage() {
         <button className="button button-ghost" type="button" onClick={logout}>
           Se déconnecter
         </button>
-        <Link className="button button-ghost" to="/">
-          Retour à l’accueil
-        </Link>
       </div>
-    </AuthLayout>
+    </div>
   )
 }

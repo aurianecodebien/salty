@@ -1,6 +1,7 @@
+import { apiRequest } from '../api/client.ts'
 import type { Session } from './session.ts'
 
-const API_BASE = '/api'
+export { ApiError } from '../api/client.ts'
 
 export type AuthConfig =
   | { mode: 'local' }
@@ -20,39 +21,8 @@ type SessionResponse = {
 
 export type Profile = { id: string; email: string }
 
-export class ApiError extends Error {
-  status: number
-
-  constructor(status: number, message: string) {
-    super(message)
-    this.status = status
-  }
-}
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  let response: Response
-  try {
-    response = await fetch(`${API_BASE}${path}`, init)
-  } catch {
-    throw new ApiError(0, 'network')
-  }
-
-  if (!response.ok) {
-    let message = ''
-    try {
-      const body = (await response.json()) as { error?: string }
-      message = body.error ?? ''
-    } catch {
-      message = ''
-    }
-    throw new ApiError(response.status, message)
-  }
-
-  return (await response.json()) as T
-}
-
 export async function fetchAuthConfig(): Promise<AuthConfig> {
-  const body = await request<AuthConfigResponse>('/v1/auth/config')
+  const body = await apiRequest<AuthConfigResponse>('/v1/auth/config')
   if (body.mode === 'oidc' && body.issuer && body.client_id) {
     return { mode: 'oidc', issuer: body.issuer, clientId: body.client_id }
   }
@@ -68,11 +38,7 @@ function toSession(body: SessionResponse): Session {
 }
 
 async function submitCredentials(path: string, email: string, password: string): Promise<Session> {
-  const body = await request<SessionResponse>(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  })
+  const body = await apiRequest<SessionResponse>(path, { method: 'POST', body: { email, password } })
   return toSession(body)
 }
 
@@ -85,5 +51,5 @@ export function registerRequest(email: string, password: string): Promise<Sessio
 }
 
 export function fetchProfile(token: string): Promise<Profile> {
-  return request<Profile>('/v1/me', { headers: { Authorization: `Bearer ${token}` } })
+  return apiRequest<Profile>('/v1/me', { token })
 }
