@@ -8,6 +8,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Qualifier
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 
@@ -42,7 +43,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun okHttpClient(): OkHttpClient = buildOkHttpClient(debug = BuildConfig.DEBUG)
+    fun okHttpClient(interceptors: Set<@JvmSuppressWildcards Interceptor>): OkHttpClient =
+        buildOkHttpClient(debug = BuildConfig.DEBUG, interceptors = interceptors)
 
     @Provides
     @Singleton

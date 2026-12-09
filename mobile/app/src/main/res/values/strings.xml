@@ -29,4 +29,39 @@
     <string name="filter_rating">Rating</string>
     <string name="filter_any_rating">Any rating</string>
     <string name="filter_min_rating">★ %1$d+</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Welcome back</string>
+    <string name="auth_login_subtitle">Log in to get your journal back.</string>
+    <string name="auth_signup_title">Create your account</string>
+    <string name="auth_signup_subtitle">One account for your journal, your memories and CinéMatch.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_confirmation">Confirm password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_signup">Sign up</string>
+    <string name="action_logout">Log out</string>
+    <string name="auth_go_to_signup">No account yet? Sign up</string>
+    <string name="auth_go_to_login">Already have an account? Log in</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+
+    <string name="error_required">Required</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_email_taken">An account already uses this email</string>
+    <string name="error_password_too_short">At least 8 characters</string>
+    <string name="error_password_too_long">At most 72 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_invalid_credentials">Wrong email or password</string>
+    <string name="error_invalid_login">Check your email and your password.</string>
+    <string name="error_invalid_signup">Check your email and choose a password of 8 to 72 characters.</string>
+    <string name="error_no_connection">Can\'t reach the server. Try again in a moment.</string>
+    <string name="error_generic">Something went wrong. Try again in a moment.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My account</string>
+    <string name="profile_session">Session</string>
+    <string name="session_checking">Checking…</string>
+    <string name="session_active">Active</string>
+    <string name="session_unverified">Can\'t verify</string>
 </resources>

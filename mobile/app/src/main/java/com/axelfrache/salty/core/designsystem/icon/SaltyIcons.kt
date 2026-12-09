@@ -19,6 +19,15 @@ object SaltyIcons {
             circle(16.5f, 8f, 3f), "M17 14a5.5 5.5 0 0 1 4.5 6",
         )
     }
+    val Eye by lazy { icon("Eye", "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z", circle(12f, 12f, 3f)) }
+    val EyeOff by lazy {
+        icon(
+            "EyeOff",
+            "M17.9 17.9A10.1 10.1 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2",
+            "M14.1 14.1a3 3 0 1 1-4.2-4.2",
+            "M2 2l20 20",
+        )
+    }
     val Profile by lazy { icon("Profile", circle(12f, 8f, 4f), "M4 21a8 8 0 0 1 16 0") }
     val Search by lazy { icon("Search", circle(11f, 11f, 7f), "M20 20l-4-4") }
     val Close by lazy { icon("Close", "M6 6l12 12M18 6 6 18") }
