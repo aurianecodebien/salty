@@ -10,13 +10,16 @@ core/
   navigation/     NavHost and destinations
   database/       Room
   network/        Retrofit and OkHttp
+  auth/           session, login and sign-up calls, token interceptor
   sync/           WorkManager and pending operations
   di/             dependency injection modules
   model/          models shared between features
 feature/
+  auth/           ui, domain (login and sign-up forms)
   catalogue/      ui, domain, data
   journal/        ui, domain, data
   cinematch/      ui, domain, data
+  profile/        ui
 ```
 
 ## Rules
@@ -84,6 +87,15 @@ ViewModels use `@HiltViewModel` and `hiltViewModel()` in Compose.
 The API base URL defaults to `http://10.0.2.2:8080/` (local API seen from the emulator). Override it with `./gradlew assembleDebug -Psalty.apiBaseUrl=https://...`. Plain http is only allowed in debug builds.
 
 To test a feature against a fake API, write a `@HiltAndroidTest` that uninstalls `ApiBaseUrlModule` and binds `@ApiBaseUrl` to a `MockWebServer` URL (see `NetworkModuleTest`).
+
+## Authentication (`core/auth`)
+
+The app uses the API's local mode (`POST /v1/auth/register`, `POST /v1/auth/login`, `GET /v1/me`; see `api/README.md`): email + password, the API answers a JWT. Same contract and same reading of the status codes as the web app (`web/src/auth`). The OIDC mode is not supported on mobile.
+
+- `AuthRepository` is the entry point: `user` (works offline, read from the device), `register`, `login`, `checkSession`, `logout`.
+- `KeystoreSessionStore` keeps the token, its expiry and the user encrypted (AES-GCM, key in the Android Keystore). Unreadable or expired data means signed out.
+- `AuthInterceptor` adds `Authorization: Bearer` to every API call (except `/v1/auth/`) and signs the user out on a `401`. A feature that needs the signed-in user just uses `Retrofit`: nothing to do.
+- Signed out, the app only shows the login and sign-up forms (`feature/auth`), without the navigation bar; signed in, it shows the tabs, and the account is in the Profile tab (`feature/profile`). The switch is in `core/navigation/SaltyApp.kt`.
 
 ## Build
 

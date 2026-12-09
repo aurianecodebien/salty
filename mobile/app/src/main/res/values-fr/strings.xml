@@ -26,4 +26,39 @@
     <string name="filter_rating">Note</string>
     <string name="filter_any_rating">Toutes les notes</string>
     <string name="filter_min_rating">★ %1$d+</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Content de te revoir</string>
+    <string name="auth_login_subtitle">Connecte-toi pour retrouver ton journal.</string>
+    <string name="auth_signup_title">Crée ton compte</string>
+    <string name="auth_signup_subtitle">Un compte pour ton journal, tes souvenirs et CinéMatch.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Mot de passe</string>
+    <string name="field_password_confirmation">Confirme le mot de passe</string>
+    <string name="action_login">Se connecter</string>
+    <string name="action_signup">Créer mon compte</string>
+    <string name="action_logout">Se déconnecter</string>
+    <string name="auth_go_to_signup">Pas encore de compte ? Inscris-toi</string>
+    <string name="auth_go_to_login">Déjà un compte ? Connecte-toi</string>
+    <string name="password_show">Afficher le mot de passe</string>
+    <string name="password_hide">Masquer le mot de passe</string>
+
+    <string name="error_required">Obligatoire</string>
+    <string name="error_email_invalid">Saisis une adresse email valide</string>
+    <string name="error_email_taken">Un compte existe déjà avec cet email</string>
+    <string name="error_password_too_short">8 caractères minimum</string>
+    <string name="error_password_too_long">72 caractères maximum</string>
+    <string name="error_password_mismatch">Les deux mots de passe ne correspondent pas</string>
+    <string name="error_invalid_credentials">Email ou mot de passe incorrect</string>
+    <string name="error_invalid_login">Vérifie ton email et ton mot de passe.</string>
+    <string name="error_invalid_signup">Vérifie ton email et choisis un mot de passe de 8 à 72 caractères.</string>
+    <string name="error_no_connection">Impossible de joindre le serveur. Réessaie dans un instant.</string>
+    <string name="error_generic">Une erreur est survenue. Réessaie dans un instant.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Mon espace</string>
+    <string name="profile_session">Session</string>
+    <string name="session_checking">Vérification…</string>
+    <string name="session_active">Active</string>
+    <string name="session_unverified">Impossible de vérifier</string>
 </resources>
